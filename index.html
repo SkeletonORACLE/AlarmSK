@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es"><head>
+<meta charset="utf-8">
+<link rel="icon" href="https://raw.githubusercontent.com/IMAGESARCH/Altavoz/refs/heads/main/Altavoz.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Skeleton</title>
+<style>
+  
+  @import url('https://fonts.cdnfonts.com/css/product-sans');
+  
+  
+  body { font-family: Product Sans; background: #444444; color: #444444;
+         display:flex; align-items:center; justify-content:center; min-height:100vh; margin:0; }
+  .card { background: linear-gradient(180deg,#444444,#444444); padding:20px; border-radius:12px; width: 400px; }
+  h1 { font-size:18px; margin:0 0 12px; }
+  label { display:block; font-size:13px; margin-top:12px; color:#bcd3f5; }
+  .row { display:flex; gap:8px; margin-top:12px; }
+  button { flex:1; padding:10px; border-radius:8px; border: none; cursor:pointer; font-weight:600; font-family: 'Product Sans', sans-serif; }
+  button#start { background:#ff6b6b; color:white; }
+  button#stop  { background:#374151; color:#e6eef8; }
+  input[type="range"] { width:100%; }
+  .hint { font-size:12px; color:#97b1db; margin-top:10px; }
+  .small { font-size:12px; color:#9fb0d8; }
+  footer { margin-top:14px; font-size:12px; color:#8ea8d6; text-align:center; }
+  
+/* AD */
+
+.mini-browser {
+    width: 300px;
+    height: 250px;
+    border: 1px solid #ccc;
+    overflow: hidden;
+}
+
+.mini-browser iframe {
+    width: 100%;
+    height: 100%;
+    border: none;
+    display: block;
+}
+
+.ad-container {
+    width: 100%;
+    display: block;
+    text-align: center;
+}
+
+.ad-container > summary {
+    all: revert;
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 10px;
+    text-align: center;
+    color: gray;
+    cursor: pointer;
+    list-style: none;
+}
+
+.ad-container > summary::-webkit-details-marker {
+    display: none;
+}
+
+.ad-container > summary::before {
+    content: "▶";
+    display: inline-block;
+    margin-right: 8px;
+    color: gray;
+}
+
+.ad-container[open] > summary::before {
+    transform: rotate(90deg);
+}
+
+.ad-container[open] > summary::after {
+    content: "Ocultar publicidad";
+    color: gray;
+}
+
+.ad-container:not([open]) > summary::after {
+    content: "Mostrar publicidad";
+    color: gray;
+}
+
+.contenido-script {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    box-sizing: border-box;
+}
+
+/* ad */
+</style>
+<style>.ts-sk-root { --ts-sk-color: #555555; background: #333333; }
+.ts-sk-root, .ts-sk-root * { box-sizing: border-box; }
+.ts-sk-root *::before, .ts-sk-root *::after { visibility: hidden !important; }
+.ts-sk-text { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; box-decoration-break: clone; -webkit-box-decoration-break: clone; user-select: none; }
+.ts-sk-lines { display: inline; }
+.ts-sk-line { display: inline-block; max-width: 100%; vertical-align: -0.12em; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; user-select: none; }
+.ts-sk-surface { color: transparent !important; background-color: var(--ts-sk-color) !important; background-repeat: no-repeat !important; border-color: transparent !important; box-shadow: none !important; pointer-events: none !important; user-select: none; }
+.ts-sk-text, .ts-sk-line { border-radius: 4px; }
+.ts-sk-text, .ts-sk-line, .ts-sk-surface { animation: ts-sk-pulse 1.25s ease-in-out infinite; }
+@keyframes ts-sk-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .48; } }</style></head><body class="ts-sk-root">
+  <div class="card" role="main" aria-labelledby="title">
+    <h1 id="title"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:245px;height:15px;"></span></span><strong><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:67px;height:15px;"></span></span></strong></h1>
+
+    <div class="row">
+      <button id="start" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;min-height:37px;min-width:177px;"></button>
+      <button id="stop" disabled="" class="ts-sk-surface" aria-hidden="true" tabindex="-1" style="color:transparent!important;background-color:#555555!important;border-color:transparent!important;box-shadow:none!important;background-image:none!important;min-height:37px;min-width:177px;"></button>
+    </div>
+
+    <label for="rate"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:168px;height:11px;"></span></span></label>
+    
+    <glass-slider id="rate" min="0.1" max="20" step="0.01" style="width:100%"></glass-slider> 
+    <div class="small"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:32px;height:10px;"></span></span><span id="rateVal"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:23px;height:10px;"></span></span></span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:17px;height:10px;"></span></span></div>
+
+    <label for="depth"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:296px;height:11px;"></span></span></label>
+    <glass-slider id="depth" min="20" max="600" step="1" style="width:100%"></glass-slider>
+    <div class="small"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:32px;height:10px;"></span></span><span id="depthVal"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:22px;height:10px;"></span></span></span><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:17px;height:10px;"></span></span></div>
+
+    <label for="gain"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:50px;height:11px;"></span></span></label>
+    <glass-slider id="gain" min="0" max="1" step="0.01" style="width:100%"></glass-slider>
+    <div class="small"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:32px;height:10px;"></span></span><span id="gainVal"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:25px;height:10px;"></span></span></span></div>
+
+    <p class="hint"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:328px;height:10px;"></span><br><span class="ts-sk-line" style="width:338px;height:10px;"></span><br><span class="ts-sk-line" style="width:218px;height:10px;"></span></span></p>
+    <footer><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:30px;height:10px;"></span></span><strong><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:26px;height:10px;"></span></span></strong><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:268px;height:10px;"></span></span><br><br>
+    <a href="https://oraclewebapi.netlify.app"><font color="#00ffff"><span class="ts-sk-lines" aria-hidden="true" data-nosnippet=""><span class="ts-sk-line" style="width:99px;height:10px;"></span></span></font></a></footer>
+    
+  </div>
+
+
+
+
+
+
+
+
+
+
+
+</body></html>
